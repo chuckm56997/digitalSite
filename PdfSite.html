@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deliver My Pdf - Digital Product</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom settings (Inter font) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#4f46e5',
+                        'secondary': '#eef2ff',
+                        'dark': '#1f2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for smooth navigation/transition */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            min-height: 60vh; /* Ensure content pushes footer down */
+        }
+        .page-section.active {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans text-dark min-h-screen flex flex-col">
+    <!-- Header/Navigation Bar -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#home" class="logo-link text-2xl font-extrabold text-primary rounded-lg px-2 py-1 transition duration-150 ease-in-out hover:bg-secondary">
+                        Deliver My Pdf
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-4">
+                    <a href="#home" data-target="home" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out">
+                        Product Home
+                    </a>
+                    <a href="#sample-chapter" data-target="sample-chapter" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out">
+                        Sample Chapter
+                    </a>
+                    <a href="#admin" data-target="admin" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out font-bold">
+                        Admin Dashboard
+                    </a>
+                    <a href="#about" data-target="about" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out">
+                        About
+                    </a>
+                    <a href="#contact" data-target="contact" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out">
+                        Contact
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex sm:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary" aria-controls="mobile-menu" aria-expanded="false">
+                        <!-- Menu icon -->
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" data-target="home" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary">
+                    Product Home
+                </a>
+                <a href="#sample-chapter" data-target="sample-chapter" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary">
+                    Sample Chapter
+                </a>
+                <a href="#admin" data-target="admin" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary font-bold">
+                    Admin Dashboard
+                </a>
+                <a href="#about" data-target="about" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary">
+                    About
+                </a>
+                <a href="#contact" data-target="contact" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary">
+                    Contact
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow">
+        
+        <!-- 1. Home Page (PDF Product Display) -->
+        <section id="home" class="page-section active">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center bg-white p-8 md:p-12 rounded-xl shadow-2xl">
+                <!-- Product Details -->
+                <div class="order-2 lg:order-1 mt-8 lg:mt-0">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-4">
+                        The Essential Guide to Static Web Deployment
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Our flagship PDF walks you through setting up Nginx, Docker, and Ubuntu 24 for maximum performance and security. Everything you need, zero fluff.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0 mb-8">
+                        <!-- Main CTA -->
+                        <button class="w-full sm:w-auto bg-primary text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300 ease-in-out transform hover:-translate-y-0.5">
+                            Buy Now for $19.99
+                        </button>
+                        <!-- Secondary CTA: Now links to the new Sample Chapter section -->
+                        <a href="#sample-chapter" data-target="sample-chapter" class="nav-link w-full sm:w-auto bg-secondary text-primary font-semibold py-3 px-8 rounded-lg shadow-md hover:bg-indigo-100 transition duration-300 ease-in-out text-center inline-flex justify-center items-center">
+                            View Sample Chapter
+                        </a>
+                    </div>
+
+                    <div class="flex items-center space-x-4 text-gray-600">
+                        <!-- Simple feature list -->
+                        <span>&#10003; 150 Pages</span>
+                        <span>&#10003; Lifetime Updates</span>
+                        <span>&#10003; Instant Download</span>
+                    </div>
+                </div>
+
+                <!-- Product Visual (Mock PDF Cover) -->
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <div class="w-full max-w-sm bg-gray-200 rounded-xl shadow-2xl transform rotate-3 hover:rotate-0 transition duration-500 ease-in-out p-6 border-4 border-white">
+                        <!-- Simple SVG Icon for a PDF -->
+                        <svg class="w-full h-auto text-primary opacity-80" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" fill="#4f46e5"/>
+                            <rect x="8" y="11" width="4" height="4" rx="1" fill="#FFFFFF"/>
+                            <rect x="8" y="16" width="6" height="2" rx="1" fill="#FFFFFF"/>
+                        </svg>
+                        <p class="text-center mt-4 text-xl font-bold text-dark">Ebook Cover</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Sample Chapter Page (New Section) -->
+        <section id="sample-chapter" class="page-section">
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Sample Chapter: Introduction to Static Deployment</h2>
+                <h3 class="text-xl text-primary font-semibold mb-6 border-b pb-2 border-indigo-100">Chapter 1: Why Static is the New Fast</h3>
+                
+                <div class="space-y-6 text-lg text-gray-700">
+                    <p>
+                        In the modern web, speed and security are paramount. The days of monolithic application servers handling every request are fading. We now embrace the **JAMstack (JavaScript, APIs, Markup)**, fundamentally separating the build process from the serving process. This shift introduces a level of resilience and performance that dynamic sites simply cannot match.
+                    </p>
+
+                    <blockquote class="border-l-4 border-primary pl-4 py-2 italic text-gray-600 bg-secondary rounded-r-lg">
+                        "Static deployments mean your server only needs to serve files, not run code. This drastically reduces the attack surface and minimizes latency."
+                    </blockquote>
+                    
+                    <h4 class="text-2xl font-semibold text-gray-900 mt-8 mb-4">The Nginx Advantage</h4>
+
+                    <p>
+                        When serving static assets, **Nginx** is the gold standard. Its event-driven architecture makes it incredibly efficient at handling high volumes of concurrent connections with minimal overhead. Below is a simplified, hardened configuration block to serve a single-page application (SPA) correctly:
+                    </p>
+
+                    <pre class="bg-dark text-white p-4 rounded-lg overflow-x-auto text-sm shadow-inner"><code>
+server {
+    listen 80;
+    server_name yourdomain.com;
+
+    root /var/www/html/dist;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html; # Essential for SPAs
+    }
+
+    # Basic Security Headers
+    add_header X-Frame-Options "DENY";
+    add_header X-Content-Type-Options "nosniff";
+}
+                    </code></pre>
+                    
+                    <p>
+                        This configuration ensures that all non-existent paths are correctly routed back to `index.html`, allowing your client-side router to take control, while also implementing basic security best practices. For the full guide on securing your Nginx server, see Chapter 5.
+                    </p>
+                    
+                    <a href="#home" data-target="home" class="nav-link inline-block mt-4 text-primary font-medium hover:underline flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path></svg>
+                        Back to Product Home
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Admin Dashboard Page (REQUIRES LOGIN) -->
+        <section id="admin" class="page-section">
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-xl flex flex-col items-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6 border-b pb-2 border-indigo-100 w-full">Customer Dashboard</h2>
+                
+                <div id="admin-content" class="w-full">
+                    <!-- Loading State -->
+                    <div id="loading-state" class="text-center py-12">
+                        <p class="text-gray-500 text-lg">Loading user data and authenticating...</p>
+                        <div class="mt-4 animate-spin rounded-full h-10 w-10 border-b-2 border-primary mx-auto"></div>
+                    </div>
+
+                    <!-- Login/Auth Required State (Now a status/info block) -->
+                    <div id="login-required" class="hidden text-center max-w-lg mx-auto py-12">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Accessing Secure Area...</h3>
+                        
+                        <!-- Updated messaging to explain automatic authentication -->
+                        <div class="space-y-4">
+                            <p class="text-lg font-medium text-gray-700 mb-2">
+                                Authentication is **automatic** in this environment.
+                            </p>
+                            <p class="text-gray-500 text-sm">
+                                The system is currently trying to sign you in using your provided session token. If you see this message for more than a few seconds, please **refresh the page** or check the console for Firebase errors.
+                            </p>
+                        </div>
+                        <p class="mt-6 text-sm text-gray-400">Your current Session ID: <span id="current-user-id">N/A</span></p>
+                    </div>
+
+                    <!-- PDF Dashboard State -->
+                    <div id="pdf-dashboard" class="hidden">
+                        <p class="text-lg text-gray-700 mb-6">
+                            Welcome! Below is a list of all your purchased digital products. Click to download instantly.
+                        </p>
+                        <div id="pdf-list" class="space-y-4">
+                            <!-- PDF cards will be injected here by JavaScript -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. About Page -->
+        <section id="about" class="page-section">
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6 border-b pb-2 border-indigo-100">About "Deliver My Pdf"</h2>
+                <div class="space-y-6 text-lg text-gray-700">
+                    <p>
+                        We founded **Deliver My Pdf** with a singular mission: to simplify the process of selling and distributing digital goods. In an increasingly complex digital landscape, we believe the core process of connecting a customer with their purchase should be instantaneous, secure, and frustration-free.
+                    </p>
+                    <p>
+                        Our focus is on the technical backbone—ensuring fast, reliable, and highly available access to your digital products, whether they are a single 50-page guide or an entire 5GB course package. We leverage modern, containerized deployment strategies (like Docker on Ubuntu 24) to keep our operations lean and our infrastructure robust, passing those benefits directly to you and your customers.
+                    </p>
+                    <p>
+                        The product featured on our home page is the culmination of our best practices, designed to help independent creators and developers master their own deployment environment.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Page -->
+        <section id="contact" class="page-section">
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6 border-b pb-2 border-indigo-100">Get in Touch</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Contact Form (Static - non-functional submission) -->
+                    <div>
+                        <p class="text-lg text-gray-700 mb-6">Have a question about the product or need technical support? Fill out the form below and we'll get back to you within 24 hours.</p>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <input type="text" id="name-contact" name="name" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" id="email-contact" name="email" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                                <textarea id="message-contact" name="message" rows="4" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"></textarea>
+                            </div>
+                            <!-- Note: Button is for show since the site is static -->
+                            <button type="submit" class="w-full bg-primary text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition duration-300 ease-in-out">
+                                Send Message
+                            </button>
+                            <p id="form-status" class="text-sm text-green-600 mt-2 hidden">Thank you for your message! We will be in touch shortly.</p>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Our Details</h3>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-center">
+                                <span class="text-primary mr-3">
+                                    <!-- Mail icon -->
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </span>
+                                <a href="mailto:support@delivermypdf.com" class="hover:text-primary">support@delivermypdf.com</a>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-primary mr-3">
+                                    <!-- Location icon -->
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </span>
+                                <span>Digital HQ, The Cloud, Earth</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark mt-auto py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-300">
+            &copy; 2025 Deliver My Pdf. All rights reserved. | <a href="#home" data-target="home" class="logo-link hover:text-primary transition duration-150">Home</a>
+        </div>
+    </footer>
+
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        // FIX: Added getDocs to the import list to resolve ReferenceError
+        import { getFirestore, collection, query, onSnapshot, doc, setDoc, getDocs, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global Firebase variables will be populated here
+        let db;
+        let auth;
+        let currentUserId = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // UI elements
+        const sections = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('.nav-link, .logo-link');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+        
+        // Admin UI elements
+        const loadingState = document.getElementById('loading-state');
+        const loginRequired = document.getElementById('login-required');
+        const pdfDashboard = document.getElementById('pdf-dashboard');
+        const pdfList = document.getElementById('pdf-list');
+        const currentUserIdSpan = document.getElementById('current-user-id');
+
+
+        // --- FIREBASE INITIALIZATION AND AUTH ---
+
+        async function initFirebase() {
+            try {
+                // setLogLevel('Debug'); // Uncomment for debugging
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Sign in using the provided token or anonymously
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    // Fallback to anonymous sign-in if token is missing
+                    await signInAnonymously(auth);
+                }
+
+                // Listen for authentication state changes
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUserId = user.uid;
+                        currentUserIdSpan.textContent = currentUserId;
+                        console.log("User authenticated. ID:", currentUserId);
+                        // Once authenticated, start listening for data
+                        fetchPdfs();
+                    } else {
+                        currentUserId = null;
+                        renderAdminPage(); // Show login required state
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase Initialization or Auth Failed:", error);
+                // Fallback UI to indicate failure
+                loadingState.innerHTML = '<p class="text-red-500">Error connecting to the service. Please check your connection.</p>';
+            }
+        }
+
+        // --- FIRESTORE DATA FUNCTIONS ---
+
+        function getCollectionPath(userId) {
+            return `artifacts/${appId}/users/${userId}/purchased_pdfs`;
+        }
+
+        async function createSamplePdfs(userId) {
+            if (!db) return; // Ensure DB is initialized
+            
+            const collectionRef = collection(db, getCollectionPath(userId));
+            const samplePdfs = [
+                { title: "Essential Guide to Static Web Deployment (v1.0)", downloadUrl: "#", purchaseDate: new Date().toISOString() },
+                { title: "Advanced Nginx Configuration Cheatsheet", downloadUrl: "#", purchaseDate: new Date(Date.now() - 86400000).toISOString() } // Purchased yesterday
+            ];
+
+            // Check if any documents exist before creating samples to avoid duplicates
+            const snapshot = await getDocs(collectionRef);
+            if (snapshot.empty) {
+                for (const pdf of samplePdfs) {
+                    // Using setDoc with an auto-generated ID is generally preferred for new documents
+                    await setDoc(doc(collectionRef), pdf);
+                }
+                console.log("Sample PDFs created for new user:", userId);
+            }
+        }
+
+        function fetchPdfs() {
+            if (!db || !currentUserId) {
+                renderAdminPage(false);
+                return;
+            }
+
+            const pdfsRef = collection(db, getCollectionPath(currentUserId));
+            const q = query(pdfsRef);
+
+            // Set up real-time listener
+            onSnapshot(q, (snapshot) => {
+                const pdfs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                if (pdfs.length === 0) {
+                    // If no documents found, try creating sample data (handles new users)
+                    // The onSnapshot listener will fire again after creation
+                    createSamplePdfs(currentUserId);
+                } else {
+                    renderPdfs(pdfs);
+                }
+            }, (error) => {
+                console.error("Error fetching PDFs:", error);
+                pdfList.innerHTML = '<p class="text-red-500">Failed to load your purchased products.</p>';
+                renderAdminPage(false);
+            });
+        }
+
+        // --- UI RENDERING FUNCTIONS ---
+
+        function renderPdfs(pdfs) {
+            let html = '';
+            pdfs.sort((a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate)); // Sort by newest first
+
+            pdfs.forEach(pdf => {
+                const date = new Date(pdf.purchaseDate).toLocaleDateString();
+                html += `
+                    <div class="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition duration-200">
+                        <div class="flex items-center space-x-4">
+                            <!-- PDF Icon -->
+                            <svg class="w-6 h-6 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">${pdf.title}</h4>
+                                <p class="text-sm text-gray-500">Purchased: ${date}</p>
+                            </div>
+                        </div>
+                        <a href="${pdf.downloadUrl}" target="_blank" class="bg-primary text-white text-sm font-medium py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-150">
+                            Download
+                        </a>
+                    </div>
+                `;
+            });
+
+            pdfList.innerHTML = html;
+            renderAdminPage(true);
+        }
+
+        function renderAdminPage(isLoggedIn = false) {
+            loadingState.classList.add('hidden');
+            
+            if (isLoggedIn && currentUserId) {
+                loginRequired.classList.add('hidden');
+                pdfDashboard.classList.remove('hidden');
+            } else {
+                pdfDashboard.classList.add('hidden');
+                loginRequired.classList.remove('hidden');
+            }
+        }
+
+        // --- NAVIGATION LOGIC ---
+
+        // Function to show the correct section based on the hash or default
+        function showPage(hash) {
+            const targetId = hash.substring(1) || 'home'; // Default to 'home'
+            
+            sections.forEach(section => {
+                if (section.id === targetId) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+
+            // Special handling for the admin page
+            if (targetId === 'admin') {
+                if (!currentUserId) {
+                    // Show loading state if auth isn't complete yet
+                    loadingState.classList.remove('hidden');
+                    renderAdminPage(false); 
+                }
+            }
+        }
+
+        // --- EVENT LISTENERS ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start Firebase setup
+            initFirebase();
+
+            // Initial page load
+            showPage(window.location.hash);
+
+            // Handle hash change (back/forward browser buttons)
+            window.addEventListener('hashchange', () => {
+                showPage(window.location.hash);
+            });
+
+            // Handle navigation link clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const target = link.getAttribute('data-target');
+                    if (target) {
+                        e.preventDefault();
+                        history.pushState(null, null, `#${target}`);
+                        showPage(`#${target}`);
+                        // Close mobile menu if open
+                        mobileMenu.classList.add('hidden');
+                    } else if (link.getAttribute('href') === '#home') {
+                        // Handle logo click (always goes to home)
+                        e.preventDefault();
+                        history.pushState(null, null, `#home`);
+                        showPage('#home');
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Mobile Menu Toggle
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                mobileMenuButton.setAttribute('aria-expanded', String(!isExpanded));
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Static Form Submission Feedback
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Since this is a static site, we simulate success
+                contactForm.reset();
+                formStatus.classList.remove('hidden');
+                
+                // Hide the status message after a few seconds
+                setTimeout(() => {
+                    formStatus.classList.add('hidden');
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
